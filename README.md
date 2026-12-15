@@ -5,6 +5,8 @@
 [![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20-339933.svg)](https://nodejs.org/)
 [![MCP: stdio](https://img.shields.io/badge/MCP-Stdio_Local_Server-111827.svg)](#quick-start)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gmvdotdev-google-shopping-feed-mcp-dc2994c9/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gmvdotdev-google-shopping-feed-mcp-dc2994c9)
+
 A **100% local, offline, zero-network** MIT-licensed [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server (`@gmvdotdev/google-shopping-feed-mcp`) implementing **6 deterministic Google Shopping & Google Merchant Center (GMC) feed QA, GS1 barcode, title optimization, disapproval diagnostics, variant matrix, and BigInt integer-cent tROAS/Max-CPC tools** — built with the official `@modelcontextprotocol/sdk` and `zod` over `StdioServerTransport`.
 
 - **Deterministic GMC validation & exact integer-cent math:** Zero LLM guesswork, zero IEEE-754 float drift (`BigInt` cents & basis points), zero XXE entity expansion, and $O(n)$ ReDoS-safe CSV/TSV/RSS/Atom XML parsers.
