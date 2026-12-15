@@ -1,0 +1,1205 @@
+{
+  "kind": "mcp-v1",
+  "testedAt": "2026-12-10T16:14:46.371Z",
+  "serverName": "gmv-google-shopping-feed-mcp",
+  "serverVersion": "1.0.0",
+  "protocolVersion": "2025-03-26",
+  "transport": "stdio",
+  "offlineVerified": true,
+  "dockerNetworkNoneVerified": true,
+  "runnerHost": "GMV QA MCP Harness",
+  "runnerRuntime": "Node.js v24.22.1",
+  "durationMs": 82.62,
+  "toolCount": 6,
+  "tools": [
+    {
+      "name": "audit_merchant_feed_file",
+      "title": "Audit Google Merchant Center Feed File (CSV / TSV / RSS / Atom XML)",
+      "description": "Validate CSV, TSV, or GMC RSS/Atom XML product feeds (<= 5 MB, <= 10,000 items, prototype-safe & XXE-proof) against Google Merchant Center specification: mandatory core attributes (id, title, description, link, image_link, availability, price), identifier rules (brand + gtin/mpn or identifier_exists=no), strict ISO-4217 price format (\"29.99 USD\"), allowed availability enum (in_stock/out_of_stock/preorder/backorder), HTTPS URLs, title/description caps, duplicate id detection, and GS1 GTIN check-digit validation.",
+      "readOnly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputParams": [
+        {
+          "name": "feedText",
+          "type": "string",
+          "required": true,
+          "description": "Raw UTF-8 CSV, TSV, or Google Merchant Center RSS/Atom XML product feed (max 5 MB, max 10,000 items).",
+          "example": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\" xmlns:g=\"http://base.google.com/ns/1.0\">\n  <channel>\n    <title>TrailPeak Official Store</title>\n    <item>\n      <g:id>TP-SHOE-10</g:id>\n      <title><![CDATA[TrailPeak Men's Ridge 5 Trail Running Shoes - Slate Black, Size 10]]></title>\n      <description>Responsive trail running shoe engineered with Vibram lug outsole, rock plate protection, and quick-dry ripstop mesh upper.</description>\n      <link>https://www.trailpeak.shop/products/ridge-5-slate-10</link>\n      <g:image_link>https://cdn.trailpeak.shop/ridge-5-slate.jpg</g:image_link>\n      <g:availability>in_stock</g:availability>\n      <g:price>145.00 USD</g:price>\n      <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>\n      <g:brand>TrailPeak</g:brand>\n      <g:gtin>012345678905</g:gtin>\n    </item>\n    <item>\n      <g:id>TP-CUSTOM-01</g:id>\n      <title>TrailPeak Hand-Engraved Titanium Camp Mug 450ml</title>\n      <description>Custom laser-engraved ultralight Grade-1 titanium mug with foldable wire handles and mesh carry sack.</description>\n      <link>https://www.trailpeak.shop/products/custom-titanium-mug</link>\n      <g:image_link>https://cdn.trailpeak.shop/titanium-mug.jpg</g:image_link>\n      <g:availability>in_stock</g:availability>\n      <g:price>48.00 USD</g:price>\n      <g:identifier_exists>no</g:identifier_exists>\n    </item>\n    <item>\n      <g:id>TP-PACK-22</g:id>\n      <title>FREE SHIPPING TrailPeak 22L Daypack</title>\n      <description>Compact 22-liter daypack with ventilated back panel and hydration sleeve.</description>\n      <link>http://www.trailpeak.shop/products/daypack-22</link>\n      <g:image_link>https://cdn.trailpeak.shop/daypack-22.jpg</g:image_link>\n      <g:availability>available</g:availability>\n      <g:price>$89.00</g:price>\n      <g:brand>TrailPeak</g:brand>\n      <g:gtin>4006381333939</g:gtin>\n    </item>\n  </channel>\n</rss>"
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "description": "Feed format override: \"auto\", \"csv\", \"tsv\", or \"xml\" (default \"auto\").",
+          "example": "auto"
+        },
+        {
+          "name": "expectedCurrency",
+          "type": "string",
+          "required": false,
+          "description": "Optional expected 3-letter ISO-4217 currency code (e.g. \"USD\", \"GBP\", \"EUR\") to verify feed currency consistency.",
+          "example": "USD"
+        },
+        {
+          "name": "maxSampleIssues",
+          "type": "integer",
+          "required": false,
+          "description": "Maximum per-item issue samples returned in itemSamples[] (1 to 100, default 25).",
+          "example": 25
+        }
+      ],
+      "sampleInput": {
+        "expectedCurrency": "USD",
+        "feedText": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\" xmlns:g=\"http://base.google.com/ns/1.0\">\n  <channel>\n    <title>TrailPeak Official Store</title>\n    <item>\n      <g:id>TP-SHOE-10</g:id>\n      <title><![CDATA[TrailPeak Men's Ridge 5 Trail Running Shoes - Slate Black, Size 10]]></title>\n      <description>Responsive trail running shoe engineered with Vibram lug outsole, rock plate protection, and quick-dry ripstop mesh upper.</description>\n      <link>https://www.trailpeak.shop/products/ridge-5-slate-10</link>\n      <g:image_link>https://cdn.trailpeak.shop/ridge-5-slate.jpg</g:image_link>\n      <g:availability>in_stock</g:availability>\n      <g:price>145.00 USD</g:price>\n      <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>\n      <g:brand>TrailPeak</g:brand>\n      <g:gtin>012345678905</g:gtin>\n    </item>\n    <item>\n      <g:id>TP-CUSTOM-01</g:id>\n      <title>TrailPeak Hand-Engraved Titanium Camp Mug 450ml</title>\n      <description>Custom laser-engraved ultralight Grade-1 titanium mug with foldable wire handles and mesh carry sack.</description>\n      <link>https://www.trailpeak.shop/products/custom-titanium-mug</link>\n      <g:image_link>https://cdn.trailpeak.shop/titanium-mug.jpg</g:image_link>\n      <g:availability>in_stock</g:availability>\n      <g:price>48.00 USD</g:price>\n      <g:identifier_exists>no</g:identifier_exists>\n    </item>\n    <item>\n      <g:id>TP-PACK-22</g:id>\n      <title>FREE SHIPPING TrailPeak 22L Daypack</title>\n      <description>Compact 22-liter daypack with ventilated back panel and hydration sleeve.</description>\n      <link>http://www.trailpeak.shop/products/daypack-22</link>\n      <g:image_link>https://cdn.trailpeak.shop/daypack-22.jpg</g:image_link>\n      <g:availability>available</g:availability>\n      <g:price>$89.00</g:price>\n      <g:brand>TrailPeak</g:brand>\n      <g:gtin>4006381333939</g:gtin>\n    </item>\n  </channel>\n</rss>"
+      },
+      "sampleOutput": {
+        "format": "xml_rss",
+        "byteLength": 1934,
+        "blockedKeyCount": 0,
+        "detectedAttributes": [
+          "id",
+          "title",
+          "description",
+          "link",
+          "image_link",
+          "availability",
+          "price",
+          "shipping",
+          "brand",
+          "gtin",
+          "identifier_exists"
+        ],
+        "readinessScore": 56,
+        "grade": "F",
+        "status": "blocked",
+        "summary": {
+          "totalItems": 3,
+          "passedItemCount": 2,
+          "itemsWithErrors": 1,
+          "itemsWithWarnings": 1,
+          "errorCount": 4,
+          "warningCount": 1,
+          "duplicateIdCount": 0,
+          "gtinCheckedCount": 2,
+          "gtinValidCount": 1,
+          "gtinInvalidCount": 1,
+          "passRatePct": 66.67
+        },
+        "availabilityBreakdown": {
+          "in_stock": 2,
+          "invalid": 1
+        },
+        "currencyBreakdown": {
+          "USD": 2
+        },
+        "topActionableFixes": [
+          {
+            "ruleId": "INSECURE_LINK_HTTP",
+            "severity": "error",
+            "affectedItems": 1,
+            "sampleItemIds": [
+              "TP-PACK-22"
+            ],
+            "fix": "Submit valid, crawlable HTTPS product landing page URLs on your verified Merchant Center domain."
+          },
+          {
+            "ruleId": "INVALID_AVAILABILITY_ENUM",
+            "severity": "error",
+            "affectedItems": 1,
+            "sampleItemIds": [
+              "TP-PACK-22"
+            ],
+            "fix": "Map inventory statuses strictly to in_stock, out_of_stock, preorder, or backorder."
+          },
+          {
+            "ruleId": "INVALID_GTIN",
+            "severity": "error",
+            "affectedItems": 1,
+            "sampleItemIds": [
+              "TP-PACK-22"
+            ],
+            "fix": "Verify GS1 check digits and preserve leading zeros by formatting GTIN columns as Text."
+          },
+          {
+            "ruleId": "PRICE_CURRENCY_SYMBOL",
+            "severity": "error",
+            "affectedItems": 1,
+            "sampleItemIds": [
+              "TP-PACK-22"
+            ],
+            "fix": "Format price as \"<amount> <ISO-4217>\" using a period decimal and uppercase currency (e.g. \"29.99 USD\")."
+          },
+          {
+            "ruleId": "PROMOTIONAL_TEXT_IN_TITLE",
+            "severity": "warning",
+            "affectedItems": 1,
+            "sampleItemIds": [
+              "TP-PACK-22"
+            ],
+            "fix": "Remove promotional language from titles and use Merchant Center Promotions or sale_price instead."
+          }
+        ],
+        "ruleBreakdown": [
+          {
+            "ruleId": "INSECURE_LINK_HTTP",
+            "severity": "error",
+            "affectedCount": 1,
+            "sampleItemIds": [
+              "TP-PACK-22"
+            ],
+            "message": "Product link uses insecure http:// (\"http://www.trailpeak.shop/products/daypack-22\").",
+            "fix": "Submit valid, crawlable HTTPS product landing page URLs on your verified Merchant Center domain."
+          },
+          {
+            "ruleId": "INVALID_AVAILABILITY_ENUM",
+            "severity": "error",
+            "affectedCount": 1,
+            "sampleItemIds": [
+              "TP-PACK-22"
+            ],
+            "message": "Invalid availability \"available\". Must be one of: in_stock, out_of_stock, preorder, backorder.",
+            "fix": "Map inventory statuses strictly to in_stock, out_of_stock, preorder, or backorder."
+          },
+          {
+            "ruleId": "INVALID_GTIN",
+            "severity": "error",
+            "affectedCount": 1,
+            "sampleItemIds": [
+              "TP-PACK-22"
+            ],
+            "message": "Invalid GTIN \"4006381333939\": Invalid GS1 check digit: got 9, expected 1 (corrected GTIN-13: 4006381333931). (suggested: 4006381333931)",
+            "fix": "Verify GS1 check digits and preserve leading zeros by formatting GTIN columns as Text."
+          },
+          {
+            "ruleId": "PRICE_CURRENCY_SYMBOL",
+            "severity": "error",
+            "affectedCount": 1,
+            "sampleItemIds": [
+              "TP-PACK-22"
+            ],
+            "message": "Price \"$89.00\" contains a currency symbol; GMC requires numeric amount + space + ISO-4217 code (e.g. \"29.99 USD\").",
+            "fix": "Format price as \"<amount> <ISO-4217>\" using a period decimal and uppercase currency (e.g. \"29.99 USD\")."
+          },
+          {
+            "ruleId": "PROMOTIONAL_TEXT_IN_TITLE",
+            "severity": "warning",
+            "affectedCount": 1,
+            "sampleItemIds": [
+              "TP-PACK-22"
+            ],
+            "message": "Title contains promotional text (e.g. \"Free Shipping\", \"% Off\", \"Best Seller\"), violating GMC editorial policy.",
+            "fix": "Remove promotional language from titles and use Merchant Center Promotions or sale_price instead."
+          }
+        ],
+        "itemSamples": [
+          {
+            "row": 3,
+            "id": "TP-PACK-22",
+            "title": "FREE SHIPPING TrailPeak 22L Daypack",
+            "errorCount": 4,
+            "warningCount": 1,
+            "issues": [
+              {
+                "ruleId": "PROMOTIONAL_TEXT_IN_TITLE",
+                "severity": "warning",
+                "message": "Title contains promotional text (e.g. \"Free Shipping\", \"% Off\", \"Best Seller\"), violating GMC editorial policy."
+              },
+              {
+                "ruleId": "INSECURE_LINK_HTTP",
+                "severity": "error",
+                "message": "Product link uses insecure http:// (\"http://www.trailpeak.shop/products/daypack-22\")."
+              },
+              {
+                "ruleId": "INVALID_AVAILABILITY_ENUM",
+                "severity": "error",
+                "message": "Invalid availability \"available\". Must be one of: in_stock, out_of_stock, preorder, backorder."
+              },
+              {
+                "ruleId": "PRICE_CURRENCY_SYMBOL",
+                "severity": "error",
+                "message": "Price \"$89.00\" contains a currency symbol; GMC requires numeric amount + space + ISO-4217 code (e.g. \"29.99 USD\")."
+              },
+              {
+                "ruleId": "INVALID_GTIN",
+                "severity": "error",
+                "message": "Invalid GTIN \"4006381333939\": Invalid GS1 check digit: got 9, expected 1 (corrected GTIN-13: 4006381333931). (suggested: 4006381333931)"
+              }
+            ]
+          }
+        ]
+      },
+      "sampleTextPreview": "Google Merchant Center Feed Audit (XML_RSS, 3 items) — Readiness: 56/100 (Grade F, blocked):\n- Passed: 2/3 (66.67%) | Errors: 4 (1 items) | Warnings: 1 (1 items)\n- GTIN Validation: 1/2 valid (1 invalid)\n- Top Fixes:\n  * [ERROR] INSECURE_LINK_HTTP (1 item): Submit valid, crawlable HTTPS product landing page URLs on your verified Merchant Center domain.\n  * [ERROR] INVALID_AVAILABILITY_ENUM (1 item): Map inventory statuses strictly to in_stock, out_of_stock, preorder, or backorder.\n  * [ERROR] ...",
+      "durationMs": 7.8,
+      "assertionsPassed": 16,
+      "assertionsTotal": 16
+    },
+    {
+      "name": "verify_gtin_barcodes",
+      "title": "Verify GS1 GTIN / UPC / EAN / ISBN-13 Barcodes",
+      "description": "Pure deterministic GS1 Modulo-10 check-digit verifier for batches of GTIN-8 (EAN-8), GTIN-12 (UPC-A), GTIN-13 (EAN-13), GTIN-14 (ITF-14), and ISBN-13 (<= 5,000 barcodes). Strips spaces/hyphens, rejects non-digits, computes exact expectedCheckDigit & correctedGtin on check-digit errors, detects Excel leading-zero truncation (e.g. 11-digit UPC missing leading 0), and flags GMC-restricted in-store/variable-measure prefixes (02, 04, 20-29).",
+      "readOnly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputParams": [
+        {
+          "name": "barcodes",
+          "type": "string[]",
+          "required": true,
+          "description": "Array of 1 to 5,000 GTIN-8, GTIN-12 (UPC-A), GTIN-13 (EAN-13), GTIN-14 (ITF-14), or ISBN-13 barcode strings."
+        }
+      ],
+      "sampleInput": {
+        "barcodes": [
+          "96385074",
+          "012345678905",
+          "4006381333931",
+          "10012345678902",
+          "978-0-14-312774-1",
+          "4006381333939",
+          "12345678905",
+          "2001234567893"
+        ]
+      },
+      "sampleOutput": {
+        "summary": {
+          "total": 8,
+          "validCount": 5,
+          "invalidCount": 3,
+          "passRatePct": 62.5,
+          "checkDigitErrorCount": 1,
+          "restrictedPrefixCount": 1,
+          "invalidLengthCount": 1,
+          "invalidCharCount": 0,
+          "excelTruncationHintCount": 1
+        },
+        "results": [
+          {
+            "input": "96385074",
+            "normalized": "96385074",
+            "valid": true,
+            "checkDigitValid": true,
+            "format": "GTIN-8",
+            "status": "valid",
+            "actualCheckDigit": 4,
+            "expectedCheckDigit": 4,
+            "correctedGtin": null,
+            "restrictedPrefix": false,
+            "restrictedPrefixCode": null,
+            "excelLeadingZeroHint": null,
+            "issues": []
+          },
+          {
+            "input": "012345678905",
+            "normalized": "012345678905",
+            "valid": true,
+            "checkDigitValid": true,
+            "format": "GTIN-12",
+            "status": "valid",
+            "actualCheckDigit": 5,
+            "expectedCheckDigit": 5,
+            "correctedGtin": null,
+            "restrictedPrefix": false,
+            "restrictedPrefixCode": null,
+            "excelLeadingZeroHint": null,
+            "issues": []
+          },
+          {
+            "input": "4006381333931",
+            "normalized": "4006381333931",
+            "valid": true,
+            "checkDigitValid": true,
+            "format": "GTIN-13",
+            "status": "valid",
+            "actualCheckDigit": 1,
+            "expectedCheckDigit": 1,
+            "correctedGtin": null,
+            "restrictedPrefix": false,
+            "restrictedPrefixCode": null,
+            "excelLeadingZeroHint": null,
+            "issues": []
+          },
+          {
+            "input": "10012345678902",
+            "normalized": "10012345678902",
+            "valid": true,
+            "checkDigitValid": true,
+            "format": "GTIN-14",
+            "status": "valid",
+            "actualCheckDigit": 2,
+            "expectedCheckDigit": 2,
+            "correctedGtin": null,
+            "restrictedPrefix": false,
+            "restrictedPrefixCode": null,
+            "excelLeadingZeroHint": null,
+            "issues": []
+          },
+          {
+            "input": "978-0-14-312774-1",
+            "normalized": "9780143127741",
+            "valid": true,
+            "checkDigitValid": true,
+            "format": "ISBN-13",
+            "status": "valid",
+            "actualCheckDigit": 1,
+            "expectedCheckDigit": 1,
+            "correctedGtin": null,
+            "restrictedPrefix": false,
+            "restrictedPrefixCode": null,
+            "excelLeadingZeroHint": null,
+            "issues": []
+          },
+          {
+            "input": "4006381333939",
+            "normalized": "4006381333939",
+            "valid": false,
+            "checkDigitValid": false,
+            "format": "GTIN-13",
+            "status": "invalid_check_digit",
+            "actualCheckDigit": 9,
+            "expectedCheckDigit": 1,
+            "correctedGtin": "4006381333931",
+            "restrictedPrefix": false,
+            "restrictedPrefixCode": null,
+            "excelLeadingZeroHint": null,
+            "issues": [
+              "Invalid GS1 check digit: got 9, expected 1 (corrected GTIN-13: 4006381333931)."
+            ]
+          },
+          {
+            "input": "12345678905",
+            "normalized": "12345678905",
+            "valid": false,
+            "checkDigitValid": false,
+            "format": "INVALID",
+            "status": "invalid_length",
+            "actualCheckDigit": null,
+            "expectedCheckDigit": null,
+            "correctedGtin": "012345678905",
+            "restrictedPrefix": false,
+            "restrictedPrefixCode": null,
+            "excelLeadingZeroHint": {
+              "likelyTruncated": true,
+              "missingLeadingZeros": 1,
+              "suggestedGtin": "012345678905",
+              "suggestedFormat": "GTIN-12",
+              "checkDigitMatchesAfterPadding": true,
+              "restrictedAfterPadding": false,
+              "note": "Likely Excel leading-zero truncation (11 digits): prepending 1 leading zero(s) yields valid GTIN-12 \"012345678905\". Format the GTIN column as Text before exporting."
+            },
+            "issues": [
+              "Invalid GTIN length (11 digits). Google Merchant Center accepts 8, 12, 13, or 14 digits.",
+              "Likely Excel leading-zero truncation (11 digits): prepending 1 leading zero(s) yields valid GTIN-12 \"012345678905\". Format the GTIN column as Text before exporting."
+            ]
+          },
+          {
+            "input": "2001234567893",
+            "normalized": "2001234567893",
+            "valid": false,
+            "checkDigitValid": true,
+            "format": "GTIN-13",
+            "status": "restricted_prefix",
+            "actualCheckDigit": 3,
+            "expectedCheckDigit": 3,
+            "correctedGtin": null,
+            "restrictedPrefix": true,
+            "restrictedPrefixCode": "20",
+            "excelLeadingZeroHint": null,
+            "issues": [
+              "GS1 prefix 20 (range 20–29) is reserved for restricted in-store / variable-measure barcodes and rejected by Google Merchant Center."
+            ]
+          }
+        ]
+      },
+      "sampleTextPreview": "GS1 GTIN Barcode Verification (5/8 valid — 62.5%):\n- Check-digit errors: 1 | Restricted GMC prefixes (02/04/20-29): 1 | Invalid lengths: 1 | Excel truncation hints: 1\n- [invalid_check_digit] \"4006381333939\" -> Invalid GS1 check digit: got 9, expected 1 (corrected GTIN-13: 4006381333931).\n- [invalid_length] \"12345678905\" -> Invalid GTIN length (11 digits). Google Merchant Center accepts 8, 12, 13, or 14 digits.\n- [restricted_prefix] \"2001234567893\" -> GS1 prefix 20 (range 20–29) is reserved fo...",
+      "durationMs": 0.5,
+      "assertionsPassed": 17,
+      "assertionsTotal": 17
+    },
+    {
+      "name": "optimize_shopping_title",
+      "title": "Grade & Optimize Google Shopping / PMax Product Title",
+      "description": "Deterministic Google Shopping & Performance Max title grader (0-100) and vertical-aware rewrite generator across apparel, electronics, beauty_health, home_garden, consumables, and general verticals. Checks the 150-char hard cap, 70-char mobile/SERP front-loading window, brand/product-type/attribute ordering, and flags GMC editorial policy violations (promotional text, ALL CAPS, exclamation marks, gimmick Unicode symbols, keyword stuffing), returning 2-3 policy-compliant variants with exact char counts.",
+      "readOnly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputParams": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Current product title to grade and optimize (max 2,000 chars).",
+          "example": "★ FREE SHIPPING!! 40% OFF BEST SELLER WATERPROOF RAIN JACKET FOR WOMEN!!! ★"
+        },
+        {
+          "name": "vertical",
+          "type": "string",
+          "required": false,
+          "description": "Product vertical formula: \"apparel\", \"electronics\", \"beauty_health\", \"home_garden\", \"consumables\", or \"general\" (default \"general\").",
+          "example": "apparel"
+        },
+        {
+          "name": "brand",
+          "type": "string",
+          "required": false,
+          "description": "Optional product brand name to verify front-loading and include in rewrites.",
+          "example": "NorthLoft"
+        },
+        {
+          "name": "productType",
+          "type": "string",
+          "required": false,
+          "description": "Optional core product type / noun phrase (e.g. \"Running Shoes\", \"Vitamin C Serum\", \"Noise Cancelling Headphones\").",
+          "example": "Waterproof Rain Jacket"
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "Optional structured product attributes (color, size, gender, ageGroup, material, model, spec, capacity, packSize, flavor, scent, style, mpn) for vertical-aware title generation."
+        }
+      ],
+      "sampleInput": {
+        "vertical": "apparel",
+        "brand": "NorthLoft",
+        "productType": "Waterproof Rain Jacket",
+        "title": "★ FREE SHIPPING!! 40% OFF BEST SELLER WATERPROOF RAIN JACKET FOR WOMEN!!! ★",
+        "attributes": {
+          "gender": "Women's",
+          "color": "Alpine Sage",
+          "size": "M",
+          "material": "3-Layer Gore-Tex"
+        }
+      },
+      "sampleOutput": {
+        "vertical": "apparel",
+        "verticalFormula": "Brand + Gender + Product Type + Color + Size + Material",
+        "originalTitle": "★ FREE SHIPPING!! 40% OFF BEST SELLER WATERPROOF RAIN JACKET FOR WOMEN!!! ★",
+        "score": 10,
+        "grade": "F",
+        "compliant": false,
+        "metrics": {
+          "charCount": 75,
+          "hardCap": 150,
+          "exceeds150Cap": false,
+          "mobileWindow": 70,
+          "mobilePreview70": "★ FREE SHIPPING!! 40% OFF BEST SELLER WATERPROOF RAIN JACKET FOR WOMEN",
+          "brandPresent": false,
+          "brandIn70": false,
+          "productTypePresent": true,
+          "productTypeIn70": true,
+          "policyViolationCount": 4,
+          "policyViolations": [
+            "promotional_text",
+            "exclamation_marks",
+            "gimmick_unicode",
+            "excessive_all_caps"
+          ]
+        },
+        "findings": [
+          {
+            "ruleId": "GMC_POLICY_PROMOTIONAL_TEXT",
+            "severity": "critical",
+            "message": "Contains GMC-prohibited promotional text: FREE SHIPPING, 40% OFF, BEST SELLER.",
+            "fix": "Remove all price, discount, shipping, and superlative claims from titles; configure Merchant Center Promotions instead."
+          },
+          {
+            "ruleId": "GMC_POLICY_EXCESSIVE_CAPS",
+            "severity": "high",
+            "message": "Excessive ALL-CAPS capitalization (100% uppercase; shouting words: FREE, SHIPPING, OFF, BEST, SELLER).",
+            "fix": "Use clean Title Case and reserve uppercase strictly for recognized acronyms (USB, SPF, XL) or brand trademarks."
+          },
+          {
+            "ruleId": "GMC_POLICY_EXCLAMATION_MARKS",
+            "severity": "high",
+            "message": "Title contains exclamation mark(s) (\"!\"), which violates GMC editorial capitalization/punctuation policy.",
+            "fix": "Remove all exclamation marks from product titles."
+          },
+          {
+            "ruleId": "GMC_POLICY_GIMMICK_SYMBOLS",
+            "severity": "high",
+            "message": "Contains gimmick Unicode symbols/emojis (★) prohibited in Shopping titles.",
+            "fix": "Use standard ASCII alphanumeric characters, hyphens, and commas only."
+          },
+          {
+            "ruleId": "MISSING_BRAND_IN_TITLE",
+            "severity": "medium",
+            "message": "Brand \"NorthLoft\" is missing from the Shopping title.",
+            "fix": "Front-load \"NorthLoft\" at the beginning of the title to capture branded and high-intent queries."
+          },
+          {
+            "ruleId": "MISSING_KEY_ATTRIBUTES_IN_TITLE",
+            "severity": "low",
+            "message": "Provided product attributes missing from title: color=Alpine Sage, size=M, gender=Women's, material=3-Layer Gore-Tex.",
+            "fix": "Include variant and specification attributes per the apparel formula (Brand + Gender + Product Type + Color + Size + Material)."
+          }
+        ],
+        "optimizedVariants": [
+          {
+            "strategy": "apparel_canonical",
+            "label": "Canonical apparel formula (Brand + Gender + Product Type + Color + Size + Material)",
+            "title": "NorthLoft Women's Waterproof Rain Jacket - Alpine Sage, Size M, 3-Layer Gore-Tex",
+            "charCount": 80,
+            "within150Cap": true,
+            "fits70CharMobileWindow": false,
+            "mobilePreview70": "NorthLoft Women's Waterproof Rain Jacket - Alpine Sage, Size M, 3-Laye"
+          },
+          {
+            "strategy": "mobile_frontloaded",
+            "label": "Mobile 70-char front-loaded brand + product + differentiator",
+            "title": "NorthLoft Waterproof Rain Jacket - Alpine Sage, M, Women's, 3-Layer Gore-Tex",
+            "charCount": 76,
+            "within150Cap": true,
+            "fits70CharMobileWindow": false,
+            "mobilePreview70": "NorthLoft Waterproof Rain Jacket - Alpine Sage, M, Women's, 3-Layer Go"
+          },
+          {
+            "strategy": "concise_serp_70",
+            "label": "Zero-truncation mobile SERP title (<= 70 chars)",
+            "title": "NorthLoft Women's Waterproof Rain Jacket - Alpine Sage",
+            "charCount": 54,
+            "within150Cap": true,
+            "fits70CharMobileWindow": true,
+            "mobilePreview70": "NorthLoft Women's Waterproof Rain Jacket - Alpine Sage"
+          }
+        ]
+      },
+      "sampleTextPreview": "Google Shopping Title Optimization (apparel) — Score: 10/100 (Grade F, Policy/Cap Violations Found):\n- Length: 75/150 chars | Mobile 70-char preview: \"★ FREE SHIPPING!! 40% OFF BEST SELLER WATERPROOF RAIN JACKET FOR WOMEN\"\n- Issues (6): GMC_POLICY_PROMOTIONAL_TEXT [critical], GMC_POLICY_EXCESSIVE_CAPS [high], GMC_POLICY_EXCLAMATION_MARKS [high], GMC_POLICY_GIMMICK_SYMBOLS [high], MISSING_BRAND_IN_TITLE [medium], MISSING_KEY_ATTRIBUTES_IN_TITLE [low]\n- Optimized Compliant Variants:\n  * [appare...",
+      "durationMs": 1.72,
+      "assertionsPassed": 12,
+      "assertionsTotal": 12
+    },
+    {
+      "name": "diagnose_gmc_disapprovals",
+      "title": "Diagnose Google Merchant Center Disapprovals & Suspension Risks",
+      "description": "Deterministic GMC disapproval & account suspension root-cause mapper supporting 12 canonical codes (price_mismatch, availability_mismatch, missing_shipping, promotional_overlay_on_image, invalid_gtin, missing_apparel_attributes, landing_page_error, misrepresentation, healthcare_claims, adult_content, low_image_resolution, shipping_weight_mismatch) and fuzzy symptom/notification strings. Returns severity (item_disapproval | account_suspension_risk), root causes, feed & Schema.org JSON-LD remediation steps, and verification checklists.",
+      "readOnly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputParams": [
+        {
+          "name": "issues",
+          "type": "string[]",
+          "required": false,
+          "description": "Array of 1 to 50 GMC canonical disapproval codes or raw Merchant Center notification/symptom strings."
+        },
+        {
+          "name": "issue",
+          "type": "string",
+          "required": false,
+          "description": "Optional single disapproval code or symptom string if not passing \"issues\"."
+        }
+      ],
+      "sampleInput": {
+        "issues": [
+          "Mismatched value (page crawl): price [price]",
+          "Account suspended due to policy violation: Misrepresentation",
+          "promotional_overlay_on_image",
+          "invalid_gtin"
+        ]
+      },
+      "sampleOutput": {
+        "overallRiskLevel": "account_suspension_risk",
+        "summary": {
+          "inputCount": 4,
+          "matchedCount": 4,
+          "unmatchedCount": 0,
+          "suspensionRiskCount": 1,
+          "itemDisapprovalCount": 3
+        },
+        "supportedCanonicalCodes": [
+          "price_mismatch",
+          "availability_mismatch",
+          "missing_shipping",
+          "promotional_overlay_on_image",
+          "invalid_gtin",
+          "missing_apparel_attributes",
+          "landing_page_error",
+          "misrepresentation",
+          "healthcare_claims",
+          "adult_content",
+          "low_image_resolution",
+          "shipping_weight_mismatch"
+        ],
+        "prioritizedActionOrder": [
+          "misrepresentation",
+          "invalid_gtin",
+          "price_mismatch",
+          "promotional_overlay_on_image"
+        ],
+        "diagnoses": [
+          {
+            "canonicalCode": "misrepresentation",
+            "matchedInput": "Account suspended due to policy violation: Misrepresentation",
+            "matchType": "fuzzy",
+            "confidence": 0.9,
+            "title": "Account Suspension Risk: Misrepresentation Policy Violation",
+            "severity": "account_suspension_risk",
+            "gmcAttribute": "account_level",
+            "rootCauses": [
+              "Missing, incomplete, or inconsistent business identity across storefront footer, Contact Us page, and GMC Business Information (legal business name, verifiable physical address, working email & phone).",
+              "Missing or vague Shipping Policy or Return & Refund Policy (unclear return window, who pays return shipping, refund turnaround, or hidden checkout fees/taxes).",
+              "Unverifiable scarcity/countdown timers, fake reviews, stock-photo dropshipping templates, or unverifiable \"70% OFF\" perpetual compare-at pricing.",
+              "Domain/WHOIS mismatch, broken footer links, placeholder copy (\"Lorem ipsum\", \"example@email.com\"), or SSL/checkout security issues."
+            ],
+            "feedFixes": [
+              "Audit all product titles, descriptions, and compare-at prices (`price` vs `sale_price`) so discounts reflect genuine prior selling prices.",
+              "Align GMC Business Information, Shipping settings, and Return Policy settings 100% identically with published storefront footer policy pages.",
+              "Remove all unverified items or products with stock/copied supplier descriptions before requesting account review."
+            ],
+            "schemaJsonLdFixes": [
+              "Publish accurate `Organization` JSON-LD on homepage/contact page (`name`, `url`, `logo`, `email`, `telephone`, `address` matching GMC Business Info).",
+              "Add `MerchantReturnPolicy` (`applicableCountry`, `returnPolicyCategory`, `merchantReturnDays`, `returnMethod`, `returnFees`) linked from `Organization` and `Offer`.",
+              "Ensure `AggregateRating` / `Review` JSON-LD reflects only authentic, first-party verified buyer reviews."
+            ],
+            "verificationChecklist": [
+              "Confirm Contact page lists real business name, physical address, domain-matched support email, and monitored phone number (at least 2 active contact methods).",
+              "Confirm Shipping Policy clearly states handling time, transit time, rates, and international duties (if applicable) — matching checkout to the penny.",
+              "Confirm Return & Refund Policy states return window, condition requirements, return shipping fee responsibility, restocking fees, and refund timeline.",
+              "Complete a full test checkout flow verifying zero surprise fees, working SSL, and transparent payment methods before clicking Request Review (cooldowns escalate after rejections)."
+            ],
+            "reReviewTimeframe": "5–7 business days after manual review request (do NOT submit until all gaps are fixed)"
+          },
+          {
+            "canonicalCode": "invalid_gtin",
+            "matchedInput": "invalid_gtin",
+            "matchType": "exact",
+            "confidence": 1,
+            "title": "Invalid or Restricted Value [gtin]",
+            "severity": "item_disapproval",
+            "gmcAttribute": "gtin",
+            "rootCauses": [
+              "Check digit fails GS1 Modulo-10 validation (typo, corrupted digit, or fabricated barcode).",
+              "Spreadsheet export stripped leading zeros from 12-digit UPC-A codes (creating invalid 11-digit codes) or converted barcodes to scientific notation (`1.23E+11`).",
+              "Submitted an internal/in-store/variable-measure restricted prefix (`02`, `04`, `20`–`29`) or non-GS1 reseller code.",
+              "Submitted `identifier_exists=no` while also populating a `gtin` or selling a known branded product that actually has a manufacturer GTIN."
+            ],
+            "feedFixes": [
+              "Run all barcodes through `verify_gtin_barcodes` to detect check-digit errors, Excel leading-zero truncation, and restricted prefixes (`02`, `04`, `20`-`29`).",
+              "Format GTIN columns strictly as plain text strings (8, 12, 13, or 14 digits) with zero hyphens or scientific notation.",
+              "For custom/handmade/private-label items genuinely lacking GS1 GTINs, leave `gtin` blank, supply `brand` + `mpn`, or set `identifier_exists=no` (never invent fake GTINs)."
+            ],
+            "schemaJsonLdFixes": [
+              "Populate the verified GS1 barcode in PDP `Product` JSON-LD using `gtin12`, `gtin13`, `gtin14`, `gtin8`, or `gtin` matching the feed exactly (omit if none exists)."
+            ],
+            "verificationChecklist": [
+              "Verify 100% of submitted GTINs pass GS1 Modulo-10 check-digit verification and belong to the product brand.",
+              "Confirm no restricted prefixes (`02`, `04`, `20`–`29`) or all-zero placeholders exist in the feed."
+            ],
+            "reReviewTimeframe": "24–72 hours after re-submitting corrected feed"
+          },
+          {
+            "canonicalCode": "price_mismatch",
+            "matchedInput": "Mismatched value (page crawl): price [price]",
+            "matchType": "fuzzy",
+            "confidence": 0.9,
+            "title": "Mismatched Value (Page Crawl): Price",
+            "severity": "item_disapproval",
+            "gmcAttribute": "price",
+            "rootCauses": [
+              "Feed price differs from the visible PDP price or checkout price crawled by Googlebot (often caused by delayed feed syncs after flash sales or rounding).",
+              "Geo-IP currency switching or automatic IP-based pricing redirects Googlebot (crawling from US IPs) to a different currency than submitted in the feed.",
+              "Structured data (`Offer.price` / `Offer.priceCurrency`) renders a parent/default variant price instead of the exact SKU variant linked via `?variant=...`.",
+              "VAT/GST inclusion mismatch: US/CA feeds exclude tax while EU/UK/AU/JP feeds must include VAT/GST."
+            ],
+            "feedFixes": [
+              "Sync price and sale_price updates via Content API / Merchant API or schedule supplemental feed refreshes before launching promotions.",
+              "Ensure every variant link appends its deterministic variant query parameter (e.g. `?variant=12345`) that pre-selects the matching price server-side.",
+              "Disable IP-based automatic currency redirection on landing URLs; honor explicit URL/locale paths instead.",
+              "Format feed prices strictly as \"<amount> <ISO-4217>\" (e.g. \"59.00 USD\") matching tax-inclusive/exclusive conventions of the target country."
+            ],
+            "schemaJsonLdFixes": [
+              "Output a single server-rendered `schema.org/Product` with an `Offer` whose `price` (numeric string without symbols), `priceCurrency` (ISO-4217), and `sku`/`url` match the exact pre-selected variant.",
+              "When using `AggregateOffer` or multi-variant `ProductGroup`, attach individual `hasVariant` / `Offer` entries with unique `url` and `price` per SKU.",
+              "Avoid client-side JS-only price swaps that leave stale SSR HTML or JSON-LD values during Google StoreBot crawls."
+            ],
+            "verificationChecklist": [
+              "Fetch the exact feed `link` URL from a neutral US/target-country IP and confirm visible price === feed `price` (or active `sale_price`).",
+              "Validate PDP markup in Google Rich Results Test to verify `Offer.price` and `Offer.priceCurrency` match the feed to the exact cent.",
+              "Check Merchant Center Diagnostics > Automatic item updates to confirm mismatch rate drops to 0% after re-crawl (24–72h)."
+            ],
+            "reReviewTimeframe": "24–72 hours after feed upload and Google StoreBot re-crawl"
+          },
+          {
+            "canonicalCode": "promotional_overlay_on_image",
+            "matchedInput": "promotional_overlay_on_image",
+            "matchType": "exact",
+            "confidence": 1,
+            "title": "Promotional Overlay on Image [image_link]",
+            "severity": "item_disapproval",
+            "gmcAttribute": "image_link",
+            "rootCauses": [
+              "Primary `image_link` includes promotional badges (\"FREE SHIPPING\", \"20% OFF\", \"NEW\", \"BEST SELLER\"), store watermarks, logos, or borders.",
+              "Shopify/marketplace feed pulls marketing hero images with overlaid callouts instead of clean studio product photography."
+            ],
+            "feedFixes": [
+              "Replace `image_link` with a clean product-only photo on a solid white or neutral background with zero overlaid text, logos, badges, or borders.",
+              "Move lifestyle or annotated feature callout graphics to `lifestyle_image_link` or `additional_image_link` (keeping promotional text off those too).",
+              "Use a clean CDN URL (change filename/query version when replacing an image so Google re-crawls the updated asset immediately)."
+            ],
+            "schemaJsonLdFixes": [
+              "Update `Product.image` in PDP JSON-LD to reference the same clean, un-watermarked HTTPS image URLs used in `image_link`."
+            ],
+            "verificationChecklist": [
+              "Inspect flagged `image_link` URLs to confirm zero logos, watermarks, price badges, or borders.",
+              "Ensure updated image URLs return HTTP 200 and are not blocked by `robots.txt` for `Googlebot-Image`.",
+              "Enable GMC Automatic Image Improvements only as a stopgap; fix source images permanently."
+            ],
+            "reReviewTimeframe": "3–5 days (image re-crawl takes longer unless image URL changes)"
+          }
+        ],
+        "unmatchedInputs": []
+      },
+      "sampleTextPreview": "GMC Disapproval Diagnosis (4/4 matched — Overall Risk: account_suspension_risk):\n- Account Suspension Risks: 1 | Item Disapprovals: 3 | Unmatched: 0\n- [account_suspension_risk] misrepresentation (fuzzy): Account Suspension Risk: Misrepresentation Policy Violation — Primary fix: Audit all product titles, descriptions, and compare-at prices (`price` vs `sale_price`) so discounts reflect genuine prior selling prices.\n- [item_disapproval] invalid_gtin (exact): Invalid or Restricted Value [gtin] —...",
+      "durationMs": 0.52,
+      "assertionsPassed": 10,
+      "assertionsTotal": 10
+    },
+    {
+      "name": "audit_variant_attribute_matrix",
+      "title": "Audit Multi-Variant Product Attribute Matrix by Target Country",
+      "description": "Audits multi-variant Shopping catalogs (JSON variants[] or raw CSV/TSV/XML feedText) by target country (US, GB, DE, FR, JP, BR, or OTHER): detects orphaned variants missing item_group_id, missing country-mandatory apparel attributes (color, size, gender, age_group), invalid enums, duplicate identical titles, shared single image_link across distinct colors, duplicate variant combinations, inconsistent item_group_id grouping, and BigInt price spread anomalies.",
+      "readOnly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputParams": [
+        {
+          "name": "variants",
+          "type": "object[]",
+          "required": false,
+          "description": "Array of product variant objects (max 10,000 rows). Provide either \"variants\" or \"feedText\"."
+        },
+        {
+          "name": "feedText",
+          "type": "string",
+          "required": false,
+          "description": "Optional raw CSV, TSV, or GMC XML feed text to parse and audit as a variant matrix (max 5 MB, 10,000 items)."
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "description": "Feed format when providing feedText: \"auto\", \"csv\", \"tsv\", or \"xml\" (default \"auto\").",
+          "example": "auto"
+        },
+        {
+          "name": "targetCountry",
+          "type": "string",
+          "required": false,
+          "description": "Target GMC country: \"US\", \"GB\", \"DE\", \"FR\", \"JP\", \"BR\" (strict apparel rules), or \"OTHER\" (default \"US\").",
+          "example": "US"
+        },
+        {
+          "name": "isApparel",
+          "type": "boolean",
+          "required": false,
+          "description": "Explicitly enable or disable apparel attribute enforcement (auto-detected from catalog attributes/titles when omitted)."
+        },
+        {
+          "name": "priceSpreadWarnRatio",
+          "type": "number",
+          "required": false,
+          "description": "Max-to-min variant price ratio threshold within a single item_group_id that triggers a price spread anomaly warning (> 1, default 3.0).",
+          "example": 3
+        }
+      ],
+      "sampleInput": {
+        "targetCountry": "US",
+        "variants": [
+          {
+            "id": "HDY-BLK-M",
+            "item_group_id": "GRP-HDY-01",
+            "title": "Heavyweight Organic Cotton Hoodie",
+            "color": "Charcoal Black",
+            "size": "M",
+            "gender": "male",
+            "age_group": "adult",
+            "size_system": "US",
+            "price": "68.00 USD",
+            "image_link": "https://cdn.northloft.shop/hoodie-default.jpg"
+          },
+          {
+            "id": "HDY-OLV-L",
+            "item_group_id": "GRP-HDY-01",
+            "title": "Heavyweight Organic Cotton Hoodie",
+            "color": "Olive Moss",
+            "size": "L",
+            "gender": "female",
+            "age_group": "adult",
+            "size_system": "US",
+            "price": "220.00 USD",
+            "image_link": "https://cdn.northloft.shop/hoodie-default.jpg"
+          },
+          {
+            "id": "HDY-CRM-S",
+            "title": "Heavyweight Organic Cotton Hoodie Cream S",
+            "color": "Cream",
+            "size": "S",
+            "price": "68.00 USD",
+            "image_link": "https://cdn.northloft.shop/hoodie-cream.jpg"
+          }
+        ]
+      },
+      "sampleOutput": {
+        "targetCountry": "US",
+        "strictApparelCountry": true,
+        "apparelMode": true,
+        "score": 32,
+        "grade": "F",
+        "summary": {
+          "totalItems": 3,
+          "groupCount": 1,
+          "orphanedVariantCount": 1,
+          "singletonGroupCount": 0,
+          "duplicateIdCount": 0,
+          "missingApparelAttrItemCount": 1,
+          "invalidEnumCount": 0,
+          "duplicateTitleGroupCount": 1,
+          "sharedColorImageGroupCount": 1,
+          "duplicateComboGroupCount": 0,
+          "inconsistentGroupCount": 1,
+          "priceSpreadAnomalyCount": 1,
+          "errorCount": 4,
+          "warningCount": 2,
+          "infoCount": 0
+        },
+        "groups": [
+          {
+            "itemGroupId": "GRP-HDY-01",
+            "variantCount": 2,
+            "distinctColors": [
+              "charcoal black",
+              "olive moss"
+            ],
+            "distinctSizes": [
+              "l",
+              "m"
+            ],
+            "distinctImageCount": 1,
+            "minPriceCents": 6800,
+            "maxPriceCents": 22000,
+            "priceSpreadRatio": 3.24,
+            "issueCount": 4
+          }
+        ],
+        "findings": [
+          {
+            "ruleId": "INCONSISTENT_GROUP_GENDER",
+            "severity": "error",
+            "itemGroupId": "GRP-HDY-01",
+            "affectedIds": [
+              "HDY-BLK-M",
+              "HDY-OLV-L"
+            ],
+            "affectedCount": 2,
+            "message": "Group \"GRP-HDY-01\" mixes conflicting genders (male, female) under a single item_group_id.",
+            "fix": "Split men’s, women’s, and unisex lines into distinct item_group_id values unless genuinely unisex."
+          },
+          {
+            "ruleId": "SHARED_IMAGE_ACROSS_COLORS",
+            "severity": "error",
+            "itemGroupId": "GRP-HDY-01",
+            "affectedIds": [
+              "HDY-BLK-M",
+              "HDY-OLV-L"
+            ],
+            "affectedCount": 2,
+            "message": "Group \"GRP-HDY-01\" reuses the same image_link across 2 distinct colors (charcoal black, olive moss).",
+            "fix": "Supply a unique color-matched image_link for every color variant so shoppers see the exact color they click."
+          },
+          {
+            "ruleId": "MISSING_MANDATORY_APPAREL_ATTRIBUTES",
+            "severity": "error",
+            "itemGroupId": null,
+            "affectedIds": [
+              "HDY-CRM-S"
+            ],
+            "affectedCount": 1,
+            "message": "Variant \"HDY-CRM-S\" is missing mandatory (US) apparel attribute(s): gender, age_group.",
+            "fix": "Populate gender, age_group for apparel listings targeting US."
+          },
+          {
+            "ruleId": "ORPHANED_VARIANT_MISSING_GROUP_ID",
+            "severity": "error",
+            "itemGroupId": null,
+            "affectedIds": [
+              "HDY-CRM-S"
+            ],
+            "affectedCount": 1,
+            "message": "Variant \"HDY-CRM-S\" has variant attributes (Cream/S) without an item_group_id.",
+            "fix": "Assign a shared parent item_group_id to link all color/size variants into a unified Shopping listing."
+          },
+          {
+            "ruleId": "DUPLICATE_VARIANT_TITLES",
+            "severity": "warning",
+            "itemGroupId": "GRP-HDY-01",
+            "affectedIds": [
+              "HDY-BLK-M",
+              "HDY-OLV-L"
+            ],
+            "affectedCount": 2,
+            "message": "Group \"GRP-HDY-01\" has 2 variants sharing an identical product title without variant differentiators.",
+            "fix": "Append distinct color/size/material attributes to each variant title to improve Shopping CTR and relevance."
+          },
+          {
+            "ruleId": "VARIANT_PRICE_SPREAD_ANOMALY",
+            "severity": "warning",
+            "itemGroupId": "GRP-HDY-01",
+            "affectedIds": [
+              "HDY-BLK-M",
+              "HDY-OLV-L"
+            ],
+            "affectedCount": 2,
+            "message": "Group \"GRP-HDY-01\" has an extreme 3.24x price spread (68 to 220, threshold 3x).",
+            "fix": "Verify accessories, replacement parts, or multi-packs are not misgrouped under the same item_group_id as the main product."
+          }
+        ]
+      },
+      "sampleTextPreview": "Variant Attribute Matrix Audit (US — Strict Apparel Country, 3 SKUs across 1 group) — Score: 32/100 (Grade F):\n- Errors: 4 | Warnings: 2 | Orphaned variants: 1 | Shared color images: 1 | Price spread anomalies: 1\n- [ERROR] INCONSISTENT_GROUP_GENDER: Group \"GRP-HDY-01\" mixes conflicting genders (male, female) under a single item_group_id.\n- [ERROR] SHARED_IMAGE_ACROSS_COLORS: Group \"GRP-HDY-01\" reuses the same image_link across 2 distinct colors (charcoal black, olive moss).\n- [ERROR] MISSING_...",
+      "durationMs": 0.82,
+      "assertionsPassed": 13,
+      "assertionsTotal": 13
+    },
+    {
+      "name": "calculate_shopping_bid_roas",
+      "title": "Calculate Google Shopping / PMax tROAS & Max-CPC Bids",
+      "description": "Exact BigInt integer-cent & integer-basis-point Google Shopping / Performance Max unit-economics, tROAS, and Max-CPC calculator (zero IEEE-754 float drift). Computes order-level contribution margin in integer cents, breakeven ROAS & Max-CPC, target tROAS & Max-CPC, and a 3-tier bid table (conservative, balanced, growth) from selling price, COGS, shipping subsidy, payment fee %, return rate %, target net profit margin %, site conversion rate %, and optional AOV multiplier.",
+      "readOnly": true,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputParams": [
+        {
+          "name": "sellingPrice",
+          "type": "number",
+          "required": true,
+          "description": "Product selling price per unit (must be > 0).",
+          "example": 100
+        },
+        {
+          "name": "cogs",
+          "type": "number",
+          "required": false,
+          "description": "Landed product Cost of Goods Sold (COGS) per unit (>= 0, default 0).",
+          "example": 30
+        },
+        {
+          "name": "shippingSubsidy",
+          "type": "number",
+          "required": false,
+          "description": "Net merchant outbound shipping subsidy per order (>= 0, default 0).",
+          "example": 6
+        },
+        {
+          "name": "paymentFeePct",
+          "type": "number",
+          "required": false,
+          "description": "Payment processing fee percentage of gross order value (0 to < 100, default 2.9).",
+          "example": 3
+        },
+        {
+          "name": "paymentFixedFee",
+          "type": "number",
+          "required": false,
+          "description": "Optional fixed per-order payment transaction fee (e.g. 0.30, >= 0, default 0).",
+          "example": 0
+        },
+        {
+          "name": "returnRatePct",
+          "type": "number",
+          "required": false,
+          "description": "Expected return/refund rate percentage of gross order value (0 to < 100, default 0).",
+          "example": 10
+        },
+        {
+          "name": "targetNetProfitMarginPct",
+          "type": "number",
+          "required": false,
+          "description": "Target net profit margin percentage of net revenue after ad spend (0 to < 100, default 15).",
+          "example": 15
+        },
+        {
+          "name": "conversionRatePct",
+          "type": "number",
+          "required": true,
+          "description": "Site / Shopping click-to-order conversion rate percentage (> 0 to 100, e.g. 2.5 for 2.5%).",
+          "example": 2.5
+        },
+        {
+          "name": "aovMultiplier",
+          "type": "number",
+          "required": false,
+          "description": "Optional Average Order Value multiplier for multi-unit / cross-sell Shopping baskets (0.1 to 20.0, default 1.0).",
+          "example": 1
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false,
+          "description": "3-letter ISO-4217 currency code for display formatting (default \"USD\").",
+          "example": "USD"
+        }
+      ],
+      "sampleInput": {
+        "sellingPrice": 100,
+        "cogs": 30,
+        "shippingSubsidy": 6,
+        "paymentFeePct": 3,
+        "returnRatePct": 10,
+        "targetNetProfitMarginPct": 15,
+        "conversionRatePct": 2.5,
+        "aovMultiplier": 1,
+        "currency": "USD"
+      },
+      "sampleOutput": {
+        "currency": "USD",
+        "inputs": {
+          "sellingPriceCents": 10000,
+          "cogsCents": 3000,
+          "shippingSubsidyCents": 600,
+          "paymentFeePct": 3,
+          "paymentFixedFeeCents": 0,
+          "returnRatePct": 10,
+          "targetNetProfitMarginPct": 15,
+          "conversionRatePct": 2.5,
+          "aovMultiplier": 1
+        },
+        "unitEconomics": {
+          "grossOrderValueCents": 10000,
+          "grossOrderValue": 100,
+          "refundAllowanceCents": 1000,
+          "refundAllowance": 10,
+          "netRevenueCents": 9000,
+          "netRevenue": 90,
+          "orderCogsCents": 3000,
+          "shippingSubsidyCents": 600,
+          "paymentFeeCents": 300,
+          "totalVariableCostsCents": 3900,
+          "totalVariableCosts": 39,
+          "contributionMarginCents": 5100,
+          "contributionMargin": 51,
+          "contributionMarginPct": 56.67,
+          "contributionMarginBps": 5667
+        },
+        "breakeven": {
+          "breakevenRoas": 1.76,
+          "breakevenRoasPct": 176.5,
+          "breakevenRoasOnGrossValue": 1.96,
+          "breakevenMaxCpaCents": 5100,
+          "breakevenMaxCpa": 51,
+          "breakevenMaxCpcCents": 128,
+          "breakevenMaxCpc": 1.28
+        },
+        "target": {
+          "targetProfitPerOrderCents": 1350,
+          "targetProfitPerOrder": 13.5,
+          "targetTroas": 2.4,
+          "targetTroasPct": 240,
+          "targetTroasOnGrossValue": 2.67,
+          "targetMaxCpaCents": 3750,
+          "targetMaxCpa": 37.5,
+          "targetMaxCpcCents": 94,
+          "targetMaxCpc": 0.94
+        },
+        "bidTiers": [
+          {
+            "tier": "conservative",
+            "label": "Conservative (Profit Protection)",
+            "targetNetMarginPct": 20,
+            "targetProfitPerOrderCents": 1800,
+            "targetProfitPerOrder": 18,
+            "maxCpaCents": 3300,
+            "maxCpa": 33,
+            "targetTroas": 2.73,
+            "targetTroasPct": 272.7,
+            "targetTroasOnGrossValue": 3.03,
+            "maxCpcCents": 83,
+            "maxCpc": 0.83,
+            "rationale": "Higher tROAS floor and tighter Max-CPC with extra margin buffer for volatile auctions or high-return SKUs."
+          },
+          {
+            "tier": "balanced",
+            "label": "Balanced (Target Net Margin)",
+            "targetNetMarginPct": 15,
+            "targetProfitPerOrderCents": 1350,
+            "targetProfitPerOrder": 13.5,
+            "maxCpaCents": 3750,
+            "maxCpa": 37.5,
+            "targetTroas": 2.4,
+            "targetTroasPct": 240,
+            "targetTroasOnGrossValue": 2.67,
+            "maxCpcCents": 94,
+            "maxCpc": 0.94,
+            "rationale": "Matches your exact target net profit margin after COGS, shipping subsidy, payment fees, and returns."
+          },
+          {
+            "tier": "growth",
+            "label": "Growth (Volume & Impression Share)",
+            "targetNetMarginPct": 7.5,
+            "targetProfitPerOrderCents": 675,
+            "targetProfitPerOrder": 6.75,
+            "maxCpaCents": 4425,
+            "maxCpa": 44.25,
+            "targetTroas": 2.03,
+            "targetTroasPct": 203.4,
+            "targetTroasOnGrossValue": 2.26,
+            "maxCpcCents": 111,
+            "maxCpc": 1.11,
+            "rationale": "Reinvests half of target net margin into higher CPC bids to expand Shopping/PMax impression share while staying profitable."
+          }
+        ]
+      },
+      "sampleTextPreview": "Google Shopping / PMax Bid & tROAS Model ($100.00 SKU, AOV x1, CVR 2.5%):\n- Net Revenue: $90.00 | Variable Costs: $39.00 | Contribution Margin: $51.00 (56.67%)\n- Breakeven: 1.76x ROAS (176.5%) | Max CPA: $51.00 | Max CPC: $1.28\n- Target (15% Net Margin): 2.4x tROAS (240%) | Max CPA: $37.50 | Max CPC: $0.94\n- 3-Tier Bid Table:\n  * conservative: tROAS 2.73x (272.7%) | Max CPC $0.83 | Net Margin 20%\n  * balanced: tROAS 2.4x (240%) | Max CPC $0.94 | Net Margin 15%\n  * growth: tROAS 2.03x (203.4%)...",
+      "durationMs": 0.54,
+      "assertionsPassed": 19,
+      "assertionsTotal": 19
+    }
+  ],
+  "assertionsPassed": 87,
+  "assertionsTotal": 87,
+  "summaryMetrics": [
+    {
+      "label": "Verified tools",
+      "value": 6,
+      "tone": "positive"
+    },
+    {
+      "label": "Real stdio calls",
+      "value": "9/9 passed",
+      "tone": "positive"
+    },
+    {
+      "label": "Assertions",
+      "value": "87/87 passed",
+      "tone": "positive"
+    },
+    {
+      "label": "Mode",
+      "value": "Offline stdio · Read-only",
+      "tone": "neutral"
+    }
+  ]
+}

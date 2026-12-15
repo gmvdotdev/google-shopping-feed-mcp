@@ -1,0 +1,255 @@
+{
+  "suite": "gmv-google-shopping-feed-mcp-v1",
+  "description": "Realistic DTC Google Merchant Center evaluation suite covering all 6 offline Shopping feed QA, GS1 GTIN, title optimization, disapproval diagnosis, variant matrix, and exact BigInt tROAS/CPC tools plus strict invalid-input isError checks.",
+  "cases": [
+    {
+      "id": "audit-merchant-feed-rss-xml-mixed",
+      "tool": "audit_merchant_feed_file",
+      "title": "GMC RSS XML Feed Audit (Valid SKU, Custom Item, Invalid GTIN & HTTP Link)",
+      "description": "Audits a 3-item Google Merchant Center RSS XML feed containing 1 compliant branded SKU with nested <g:shipping><g:price>, 1 compliant custom item with identifier_exists=no, and 1 flawed SKU with an insecure http:// link, currency symbol in price, invalid availability, and check-digit error GTIN.",
+      "arguments": {
+        "expectedCurrency": "USD",
+        "feedText": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\" xmlns:g=\"http://base.google.com/ns/1.0\">\n  <channel>\n    <title>TrailPeak Official Store</title>\n    <item>\n      <g:id>TP-SHOE-10</g:id>\n      <title><![CDATA[TrailPeak Men's Ridge 5 Trail Running Shoes - Slate Black, Size 10]]></title>\n      <description>Responsive trail running shoe engineered with Vibram lug outsole, rock plate protection, and quick-dry ripstop mesh upper.</description>\n      <link>https://www.trailpeak.shop/products/ridge-5-slate-10</link>\n      <g:image_link>https://cdn.trailpeak.shop/ridge-5-slate.jpg</g:image_link>\n      <g:availability>in_stock</g:availability>\n      <g:price>145.00 USD</g:price>\n      <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>\n      <g:brand>TrailPeak</g:brand>\n      <g:gtin>012345678905</g:gtin>\n    </item>\n    <item>\n      <g:id>TP-CUSTOM-01</g:id>\n      <title>TrailPeak Hand-Engraved Titanium Camp Mug 450ml</title>\n      <description>Custom laser-engraved ultralight Grade-1 titanium mug with foldable wire handles and mesh carry sack.</description>\n      <link>https://www.trailpeak.shop/products/custom-titanium-mug</link>\n      <g:image_link>https://cdn.trailpeak.shop/titanium-mug.jpg</g:image_link>\n      <g:availability>in_stock</g:availability>\n      <g:price>48.00 USD</g:price>\n      <g:identifier_exists>no</g:identifier_exists>\n    </item>\n    <item>\n      <g:id>TP-PACK-22</g:id>\n      <title>FREE SHIPPING TrailPeak 22L Daypack</title>\n      <description>Compact 22-liter daypack with ventilated back panel and hydration sleeve.</description>\n      <link>http://www.trailpeak.shop/products/daypack-22</link>\n      <g:image_link>https://cdn.trailpeak.shop/daypack-22.jpg</g:image_link>\n      <g:availability>available</g:availability>\n      <g:price>$89.00</g:price>\n      <g:brand>TrailPeak</g:brand>\n      <g:gtin>4006381333939</g:gtin>\n    </item>\n  </channel>\n</rss>"
+      },
+      "assertions": [
+        { "path": "format", "equals": "xml_rss" },
+        { "path": "summary.totalItems", "equals": 3 },
+        { "path": "summary.passedItemCount", "equals": 2 },
+        { "path": "summary.itemsWithErrors", "equals": 1 },
+        { "path": "summary.errorCount", "equals": 4 },
+        { "path": "summary.warningCount", "equals": 1 },
+        { "path": "summary.gtinCheckedCount", "equals": 2 },
+        { "path": "summary.gtinValidCount", "equals": 1 },
+        { "path": "summary.gtinInvalidCount", "equals": 1 },
+        { "path": "readinessScore", "lt": 85 },
+        { "path": "topActionableFixes", "minLength": 4 },
+        { "textContains": "Google Merchant Center Feed Audit" }
+      ]
+    },
+    {
+      "id": "verify-gtin-barcodes-mixed-gs1-batch",
+      "tool": "verify_gtin_barcodes",
+      "title": "GS1 GTIN-8/12/13/14 & ISBN-13 Batch Verification (Check-Digit Repair, Excel Truncation & Restricted Prefixes)",
+      "description": "Verifies a realistic merchant barcode batch covering valid GTIN-8, GTIN-12, GTIN-13, GTIN-14, ISBN-13, a mistyped EAN-13 check digit, an 11-digit Excel-truncated UPC-A, and a GMC-rejected restricted 02/20 prefix.",
+      "arguments": {
+        "barcodes": [
+          "96385074",
+          "012345678905",
+          "4006381333931",
+          "10012345678902",
+          "978-0-14-312774-1",
+          "4006381333939",
+          "12345678905",
+          "2001234567893"
+        ]
+      },
+      "assertions": [
+        { "path": "summary.total", "equals": 8 },
+        { "path": "summary.validCount", "equals": 5 },
+        { "path": "summary.invalidCount", "equals": 3 },
+        { "path": "summary.checkDigitErrorCount", "equals": 1 },
+        { "path": "summary.restrictedPrefixCount", "equals": 1 },
+        { "path": "summary.excelTruncationHintCount", "equals": 1 },
+        { "path": "results[4].format", "equals": "ISBN-13" },
+        { "path": "results[5].expectedCheckDigit", "equals": 1 },
+        { "path": "results[5].correctedGtin", "equals": "4006381333931" },
+        { "path": "results[6].excelLeadingZeroHint.suggestedGtin", "equals": "012345678905" },
+        { "path": "results[7].restrictedPrefix", "equals": true },
+        { "path": "results[7].restrictedPrefixCode", "equals": "20" },
+        { "textContains": "GS1 GTIN Barcode Verification" }
+      ]
+    },
+    {
+      "id": "optimize-shopping-title-apparel-policy-cleanup",
+      "tool": "optimize_shopping_title",
+      "title": "Apparel Shopping / PMax Title Policy Grader & Compliant Rewrite Generator",
+      "description": "Grades a policy-violating apparel title (FREE SHIPPING, 40% OFF, exclamation marks, ALL CAPS, gimmick star symbol) and generates compliant vertical-aware variants within the 150-char cap and 70-char mobile window.",
+      "arguments": {
+        "vertical": "apparel",
+        "brand": "NorthLoft",
+        "productType": "Waterproof Rain Jacket",
+        "title": "★ FREE SHIPPING!! 40% OFF BEST SELLER WATERPROOF RAIN JACKET FOR WOMEN!!! ★",
+        "attributes": {
+          "gender": "Women's",
+          "color": "Alpine Sage",
+          "size": "M",
+          "material": "3-Layer Gore-Tex"
+        }
+      },
+      "assertions": [
+        { "path": "vertical", "equals": "apparel" },
+        { "path": "compliant", "equals": false },
+        { "path": "score", "lt": 50 },
+        { "path": "metrics.policyViolations", "contains": "promotional_text" },
+        { "path": "metrics.policyViolations", "contains": "exclamation_marks" },
+        { "path": "metrics.policyViolations", "contains": "gimmick_unicode" },
+        { "path": "metrics.policyViolations", "contains": "excessive_all_caps" },
+        { "path": "optimizedVariants", "minLength": 2 },
+        { "path": "optimizedVariants[0].within150Cap", "equals": true },
+        { "path": "optimizedVariants[0].title", "contains": "NorthLoft" },
+        { "textContains": "Google Shopping Title Optimization" }
+      ]
+    },
+    {
+      "id": "diagnose-gmc-disapprovals-suspension-and-crawl",
+      "tool": "diagnose_gmc_disapprovals",
+      "title": "GMC Account Misrepresentation & Item Price/Image Disapproval Diagnosis",
+      "description": "Maps a mix of canonical codes and raw GMC notification strings to prioritized root causes, feed fixes, Schema.org JSON-LD remediation, and verification checklists.",
+      "arguments": {
+        "issues": [
+          "Mismatched value (page crawl): price [price]",
+          "Account suspended due to policy violation: Misrepresentation",
+          "promotional_overlay_on_image",
+          "invalid_gtin"
+        ]
+      },
+      "assertions": [
+        { "path": "overallRiskLevel", "equals": "account_suspension_risk" },
+        { "path": "summary.matchedCount", "equals": 4 },
+        { "path": "summary.suspensionRiskCount", "equals": 1 },
+        { "path": "summary.itemDisapprovalCount", "equals": 3 },
+        { "path": "prioritizedActionOrder[0]", "equals": "misrepresentation" },
+        { "path": "diagnoses[0].severity", "equals": "account_suspension_risk" },
+        { "path": "diagnoses[0].schemaJsonLdFixes", "minLength": 2 },
+        { "path": "diagnoses[0].verificationChecklist", "minLength": 3 },
+        { "textContains": "GMC Disapproval Diagnosis" }
+      ]
+    },
+    {
+      "id": "audit-variant-attribute-matrix-us-apparel",
+      "tool": "audit_variant_attribute_matrix",
+      "title": "US Apparel Multi-Variant Matrix Audit (Orphaned SKU, Shared Color Image & Price Spread)",
+      "description": "Audits a 3-SKU US apparel catalog exhibiting duplicate titles, shared image across two colors, mixed genders inside one item_group_id, an extreme price spread anomaly, and an orphaned variant missing item_group_id/gender/age_group.",
+      "arguments": {
+        "targetCountry": "US",
+        "variants": [
+          {
+            "id": "HDY-BLK-M",
+            "item_group_id": "GRP-HDY-01",
+            "title": "Heavyweight Organic Cotton Hoodie",
+            "color": "Charcoal Black",
+            "size": "M",
+            "gender": "male",
+            "age_group": "adult",
+            "size_system": "US",
+            "price": "68.00 USD",
+            "image_link": "https://cdn.northloft.shop/hoodie-default.jpg"
+          },
+          {
+            "id": "HDY-OLV-L",
+            "item_group_id": "GRP-HDY-01",
+            "title": "Heavyweight Organic Cotton Hoodie",
+            "color": "Olive Moss",
+            "size": "L",
+            "gender": "female",
+            "age_group": "adult",
+            "size_system": "US",
+            "price": "220.00 USD",
+            "image_link": "https://cdn.northloft.shop/hoodie-default.jpg"
+          },
+          {
+            "id": "HDY-CRM-S",
+            "title": "Heavyweight Organic Cotton Hoodie Cream S",
+            "color": "Cream",
+            "size": "S",
+            "price": "68.00 USD",
+            "image_link": "https://cdn.northloft.shop/hoodie-cream.jpg"
+          }
+        ]
+      },
+      "assertions": [
+        { "path": "targetCountry", "equals": "US" },
+        { "path": "strictApparelCountry", "equals": true },
+        { "path": "summary.totalItems", "equals": 3 },
+        { "path": "summary.groupCount", "equals": 1 },
+        { "path": "summary.orphanedVariantCount", "equals": 1 },
+        { "path": "summary.sharedColorImageGroupCount", "equals": 1 },
+        { "path": "summary.duplicateTitleGroupCount", "equals": 1 },
+        { "path": "summary.inconsistentGroupCount", "equals": 1 },
+        { "path": "summary.priceSpreadAnomalyCount", "equals": 1 },
+        { "path": "groups[0].priceSpreadRatio", "equals": 3.24 },
+        { "path": "score", "lt": 50 },
+        { "textContains": "Variant Attribute Matrix Audit" }
+      ]
+    },
+    {
+      "id": "calculate-shopping-bid-roas-bigint-exact",
+      "tool": "calculate_shopping_bid_roas",
+      "title": "Google Shopping / PMax Exact BigInt tROAS, Max-CPC & 3-Tier Bid Model",
+      "description": "Computes exact integer-cent unit economics, breakeven ROAS/Max-CPC, target tROAS/Max-CPC, and 3-tier bid table (conservative, balanced, growth) for a $100 DTC SKU with 10% return rate, 3% payment fee, 15% target net margin, and 2.5% CVR.",
+      "arguments": {
+        "sellingPrice": 100,
+        "cogs": 30,
+        "shippingSubsidy": 6,
+        "paymentFeePct": 3,
+        "returnRatePct": 10,
+        "targetNetProfitMarginPct": 15,
+        "conversionRatePct": 2.5,
+        "aovMultiplier": 1.0,
+        "currency": "USD"
+      },
+      "assertions": [
+        { "path": "unitEconomics.netRevenueCents", "equals": 9000 },
+        { "path": "unitEconomics.totalVariableCostsCents", "equals": 3900 },
+        { "path": "unitEconomics.contributionMarginCents", "equals": 5100 },
+        { "path": "breakeven.breakevenRoas", "equals": 1.76 },
+        { "path": "breakeven.breakevenMaxCpcCents", "equals": 128 },
+        { "path": "target.targetProfitPerOrderCents", "equals": 1350 },
+        { "path": "target.targetMaxCpaCents", "equals": 3750 },
+        { "path": "target.targetTroas", "equals": 2.4 },
+        { "path": "target.targetTroasPct", "equals": 240 },
+        { "path": "target.targetMaxCpcCents", "equals": 94 },
+        { "path": "bidTiers", "length": 3 },
+        { "path": "bidTiers[0].tier", "equals": "conservative" },
+        { "path": "bidTiers[1].tier", "equals": "balanced" },
+        { "path": "bidTiers[2].tier", "equals": "growth" },
+        { "textContains": "Google Shopping / PMax Bid & tROAS Model" }
+      ]
+    },
+    {
+      "id": "invalid-input-xml-xxe-dtd-blocked",
+      "tool": "audit_merchant_feed_file",
+      "title": "Invalid Input: XML DOCTYPE / ENTITY (XXE) payload rejected with isError: true",
+      "expectError": true,
+      "arguments": {
+        "feedText": "<?xml version=\"1.0\"?><!DOCTYPE feed [<!ENTITY xxe SYSTEM \"file:///etc/passwd\">]><rss><channel><item><g:id>&xxe;</g:id></item></channel></rss>"
+      },
+      "assertions": [
+        { "path": "error.code", "equals": "UNSAFE_XML_DTD" },
+        { "textContains": "UNSAFE_XML_DTD" }
+      ]
+    },
+    {
+      "id": "invalid-input-gtin-empty-batch",
+      "tool": "verify_gtin_barcodes",
+      "title": "Invalid Input: Empty barcodes array returns clean isError: true",
+      "expectError": true,
+      "arguments": {
+        "barcodes": []
+      },
+      "assertions": [
+        { "path": "error.code", "equals": "EMPTY_INPUT" },
+        { "textContains": "EMPTY_INPUT" }
+      ]
+    },
+    {
+      "id": "invalid-input-roas-unachievable-margin",
+      "tool": "calculate_shopping_bid_roas",
+      "title": "Invalid Input: Target net profit margin exceeding contribution margin returns isError: true",
+      "expectError": true,
+      "arguments": {
+        "sellingPrice": 50,
+        "cogs": 30,
+        "shippingSubsidy": 5,
+        "paymentFeePct": 3,
+        "returnRatePct": 0,
+        "targetNetProfitMarginPct": 40,
+        "conversionRatePct": 2.5
+      },
+      "assertions": [
+        { "path": "error.code", "equals": "UNACHIEVABLE_TARGET_MARGIN" },
+        { "textContains": "UNACHIEVABLE_TARGET_MARGIN" }
+      ]
+    }
+  ]
+}

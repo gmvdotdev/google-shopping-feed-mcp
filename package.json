@@ -1,0 +1,56 @@
+{
+  "name": "@gmvdotdev/google-shopping-feed-mcp",
+  "version": "1.0.0",
+  "description": "Offline, zero-network MIT MCP server implementing 6 deterministic Google Shopping & Merchant Center feed tools: CSV/TSV/RSS/Atom feed spec auditor, GS1 GTIN-8/12/13/14 & ISBN-13 check-digit verifier, vertical-aware Shopping/PMax title optimizer, GMC disapproval & suspension root-cause mapper, country-specific variant attribute matrix auditor, and exact BigInt integer-cent tROAS & Max-CPC bid calculator.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "gmv-google-shopping-feed-mcp": "./bin/google-shopping-feed-mcp.mjs"
+  },
+  "main": "./src/server.mjs",
+  "files": [
+    "bin/",
+    "src/",
+    "glama.json",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/google-shopping-feed-mcp.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check bin/google-shopping-feed-mcp.mjs src/*.mjs src/lib/*.mjs src/tools/*.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gmvdotdev/google-shopping-feed-mcp.git"
+  },
+  "homepage": "https://gmv.dev/tools/gmv-google-shopping-feed-mcp",
+  "bugs": {
+    "url": "https://github.com/gmvdotdev/google-shopping-feed-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "google-merchant-center",
+    "google-shopping",
+    "product-feed",
+    "gtin",
+    "ean",
+    "upc",
+    "gs1",
+    "pmax",
+    "troas",
+    "ecommerce",
+    "offline-first",
+    "ai-agents"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.0"
+  }
+}
